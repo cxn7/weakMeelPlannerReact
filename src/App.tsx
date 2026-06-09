@@ -1,15 +1,38 @@
 import "./styles/App.css";
-import Header from "./components/Header/Header.tsx";
-import MealCard from "./components/MealCard/MealCard.tsx";
-import MealForm from "./components/MealForm/MealForm.tsx";
-import MealList from "./components/MealList/MealList.tsx";
+import Header from "./components/Header/Header";
+import MealCard from "./components/MealCard/MealCard";
+import MealForm from "./components/MealForm/MealForm";
+import MealList from "./components/MealList/MealList";
+import { useState } from "react";
 
 function App() {
+  const [meals, setMeals] = useState([
+    {
+      title: "Pizza",
+      calories: 850,
+    },
+    {
+      title: "Lasagne",
+      calories: 1000,
+    },
+  ]);
+
+  function addMeal() {
+    console.log("Button geklickt");
+  }
+
   return (
     <main>
       <Header title="Meal Planner" />
+
       <p>Plane deine Mahlzeiten für die Woche.</p>
-      <MealCard />
+
+      <button onClick={addMeal}>Add Meal!</button>
+
+      {meals.map((meal) => (
+        <MealCard title={meal.title} calories={meal.calories} />
+      ))}
+
       <MealForm />
       <MealList />
     </main>
