@@ -17,8 +17,13 @@ function App() {
     },
   ]);
 
-  function addMeal() {
-    console.log("Button geklickt");
+  function addMeal(title: string) {
+    const newMeal = {
+      title: title,
+      calories: 900,
+    };
+
+    setMeals([...meals, newMeal]);
   }
 
   return (
@@ -27,13 +32,11 @@ function App() {
 
       <p>Plane deine Mahlzeiten für die Woche.</p>
 
-      <button onClick={addMeal}>Add Meal!</button>
+      <MealForm onAddMeal={addMeal} />
 
       {meals.map((meal) => (
         <MealCard title={meal.title} calories={meal.calories} />
       ))}
-
-      <MealForm />
       <MealList />
     </main>
   );
